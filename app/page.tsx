@@ -1,19 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, MessageCircle, Plus, ShoppingBag } from "lucide-react";
+import {
+  CheckCircle2,
+  Gift,
+  MessageCircle,
+  Plus,
+  ShoppingBag,
+  Sparkles,
+  ListChecks,
+} from "lucide-react";
 
 import { AcaiBuilder } from "@/components/acai-builder";
 import { AcaiCart } from "@/components/acai-cart";
 import { PaymentForm } from "@/components/payment-form";
 import { AddressForm } from "@/components/address-form";
 import { DeliveryMethod } from "@/components/delivery-method";
+import { SnowEffect } from "@/components/snow-effect";
+import { ChristmasScene } from "@/components/christmas-scene";
+import {
+  ChristmasVisitors,
+  XmasLane,
+} from "@/components/christmas-visitors";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import { toast } from "@/hooks/use-toast";
 import { custoExtras, extrasDoPedido, formatCurrency } from "@/lib/catalog";
+import { TEMA_NATAL } from "@/lib/tema";
 
 const hoje = new Date();
 const isDomingo = hoje.getDay() === 0;
@@ -22,6 +37,7 @@ const tamanhos = [
   {
     id: "200ml",
     tamanho: "200ml",
+    descricao: "Pequeno",
     precoOriginal: 12,
     precoPromocional: 10,
     imagemSrc: "/copo-pequeno.png",
@@ -29,6 +45,7 @@ const tamanhos = [
   {
     id: "330ml",
     tamanho: "330ml",
+    descricao: "Médio",
     precoOriginal: 15,
     precoPromocional: null,
     imagemSrc: "/copo-grande.png",
@@ -36,6 +53,7 @@ const tamanhos = [
   {
     id: "500ml",
     tamanho: "500ml",
+    descricao: "Grande",
     precoOriginal: 25,
     precoPromocional: null,
     imagemSrc: "/copo-500ml.png",
@@ -435,29 +453,38 @@ export default function AcaiPedido() {
 
   return (
     <main
-      className={`min-h-[100svh] ${
+      className={`relative min-h-[100svh] ${
         cart.length > 0
-          ? "pb-[calc(6.5rem+env(safe-area-inset-bottom))]"
-          : "pb-12"
+          ? "pb-[calc(7rem+env(safe-area-inset-bottom))]"
+          : "pb-10"
       }`}
     >
+      {TEMA_NATAL && <SnowEffect />}
+      {TEMA_NATAL && (
+        <ChristmasVisitors bottomReserved={cart.length > 0 ? 96 : 0} />
+      )}
+
       {showModal && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#09000c]/80 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
         >
-          <div className="modal-card w-full max-w-sm p-7 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-green text-white">
+          <div className="modal-card relative w-full max-w-sm p-7 text-center">
+
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-green text-white shadow-[0_0_0_6px_rgba(94,160,38,0.2)]">
               <CheckCircle2 className="h-7 w-7" strokeWidth={2.5} />
             </div>
 
             <h2 className="mt-5 text-xl font-extrabold text-white">
-              Adicionado ao pedido
+              Açaí adicionado!
             </h2>
 
             <p className="mt-2 text-sm leading-relaxed text-white/70">
-              O que deseja fazer agora?
+              Seu pedido tem {cart.length}{" "}
+              {cart.length === 1 ? "açaí" : "açaís"} ·{" "}
+              <strong className="text-white">{formatCurrency(totalCart)}</strong>
+              <br />O que deseja fazer agora?
             </p>
 
             <div className="mt-6 grid gap-3">
@@ -494,8 +521,24 @@ export default function AcaiPedido() {
           </svg>
         </div>
 
+        {TEMA_NATAL && (
+          <div className="xmas-lights" aria-hidden="true">
+            {Array.from({ length: 24 }).map((_, index) => (
+              <span key={index} />
+            ))}
+          </div>
+        )}
+
+        {TEMA_NATAL && <ChristmasScene />}
+
         <div className="brand-hero-content">
           <div className="brand-hero-copy">
+            {TEMA_NATAL && (
+              <span className="xmas-pill">
+                <Sparkles className="h-3.5 w-3.5" />
+                Especial de Natal
+              </span>
+            )}
             <p className="brand-hero-eyebrow">Monte seu</p>
             <h1 className="brand-hero-title">Açaí</h1>
           </div>
@@ -509,7 +552,25 @@ export default function AcaiPedido() {
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-[860px] px-5 pt-4 sm:px-8 sm:pt-6">
+      <div className="relative z-10 mx-auto w-full max-w-[860px] px-4 pt-2 min-[380px]:px-5 sm:px-8 sm:pt-4">
+        {TEMA_NATAL && <XmasLane className="lane-top" />}
+
+        <ol className="how-to" aria-label="Como fazer seu pedido">
+          <li>
+            <ListChecks className="how-to-icon" />
+            <span>Escolha</span>
+          </li>
+          <li>
+            <ShoppingBag className="how-to-icon" />
+            <span>Adicione</span>
+          </li>
+          <li>
+            <MessageCircle className="how-to-icon" />
+            <span>
+              Envie<span className="hidden sm:inline"> no WhatsApp</span>
+            </span>
+          </li>
+        </ol>
 
         <section id="builder-section" className="scroll-mt-4">
           <AcaiBuilder
@@ -653,13 +714,35 @@ export default function AcaiPedido() {
         )}
       </div>
 
+      {TEMA_NATAL && <XmasLane className="lane-footer" />}
+
+      <footer className="site-footer">
+        <img
+          src="/logo-acai-fessao-branco.png"
+          alt=""
+          className="mx-auto h-16 w-16 object-contain opacity-90"
+          loading="lazy"
+        />
+        {TEMA_NATAL ? (
+          <p className="site-footer-greeting">
+            <Gift className="h-4 w-4" />
+            Feliz Natal e um próspero Ano Novo!
+          </p>
+        ) : null}
+        <p className="mt-1 text-xs text-white/45">
+          Açaí do Fessão · Sabor que conquista
+        </p>
+      </footer>
+
       {cart.length > 0 && (
         <div className="order-bar">
           <div className="mx-auto flex w-full max-w-[860px] items-center gap-4 px-5 sm:px-8">
-            <div className="min-w-[110px]">
-              <span className="block text-sm text-white/60">Total</span>
+            <div className="min-w-[104px]">
+              <span className="block text-xs font-semibold text-white/60 sm:text-sm">
+                {cart.length} {cart.length === 1 ? "item" : "itens"} · Total
+              </span>
 
-              <span className="block whitespace-nowrap text-xl font-extrabold text-brand-green sm:text-2xl">
+              <span className="block whitespace-nowrap text-xl font-extrabold text-brand-green-light sm:text-2xl">
                 {formatCurrency(totalCart)}
               </span>
             </div>
@@ -667,10 +750,10 @@ export default function AcaiPedido() {
             <Button
               type="button"
               onClick={enviarWhatsApp}
-              className="btn-gold h-14 flex-1 text-sm sm:text-base"
+              className="btn-gold btn-whatsapp h-14 flex-1 text-sm sm:text-base"
             >
-              Enviar pedido
-              <MessageCircle className="ml-2 h-5 w-5" />
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Enviar pelo WhatsApp
             </Button>
           </div>
         </div>
