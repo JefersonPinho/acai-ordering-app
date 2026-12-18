@@ -2,11 +2,13 @@
 
 import { PaymentMethod } from "@/components/payment-method";
 import { TrocoField } from "@/components/troco-field";
+import { PixInfo } from "@/components/pix-info";
 
 interface PaymentFormProps {
   formaPagamento: string;
   troco: string;
   totalPedido: number;
+  comEntrega?: boolean;
   onPaymentChange: (method: string) => void;
   onTrocoChange: (value: string) => void;
 }
@@ -15,6 +17,7 @@ export function PaymentForm({
   formaPagamento,
   troco,
   totalPedido,
+  comEntrega = false,
   onPaymentChange,
   onTrocoChange,
 }: PaymentFormProps) {
@@ -31,6 +34,12 @@ export function PaymentForm({
       </div>
 
       <PaymentMethod selected={formaPagamento} onSelect={onPaymentChange} />
+
+      {formaPagamento === "pix" && (
+        <div className="mt-4">
+          <PixInfo total={totalPedido} comEntrega={comEntrega} />
+        </div>
+      )}
 
       {formaPagamento === "dinheiro" && (
         <div className="mt-4 border-t border-white/[0.06] pt-4">

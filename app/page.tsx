@@ -29,6 +29,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
 import { custoExtras, extrasDoPedido, formatCurrency } from "@/lib/catalog";
 import { TEMA_NATAL } from "@/lib/tema";
+import { PIX } from "@/lib/pix";
 
 const hoje = new Date();
 const isDomingo = hoje.getDay() === 0;
@@ -427,6 +428,12 @@ export default function AcaiPedido() {
       formaPagamento === "pix" ? "Pix" : "Dinheiro"
     }\n`;
 
+    if (formaPagamento === "pix") {
+      mensagem += `- Chave Pix (${PIX.tipo.toLowerCase()}): ${PIX.chave}\n`;
+      mensagem += `- Favorecido: ${PIX.favorecido}\n`;
+      mensagem += `_Após o pagamento, envie o comprovante por aqui._\n`;
+    }
+
     if (formaPagamento === "dinheiro") {
       if (troco.trim() === "0") {
         mensagem += `- Não precisa de troco\n`;
@@ -681,7 +688,7 @@ export default function AcaiPedido() {
                 )}
 
                 {recebimento === "retirada" && (
-                  <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 lg:col-span-2">
+                  <div className="rounded-2xl border border-[#ff9f43]/40 bg-[#ff9f43]/[0.08] p-5 lg:col-span-2">
                     <p className="text-base font-bold text-white">
                       Retirada no local
                     </p>
@@ -701,6 +708,7 @@ export default function AcaiPedido() {
                     formaPagamento={formaPagamento}
                     troco={troco}
                     totalPedido={totalCart}
+                    comEntrega={recebimento === "entrega"}
                     onPaymentChange={(method) => {
                       setFormaPagamento(method);
                       setTroco("");

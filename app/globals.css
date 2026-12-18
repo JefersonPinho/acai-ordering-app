@@ -1099,6 +1099,123 @@ html {
   }
 }
 
+/* ---------- Cards de recebimento e pagamento (cada um com sua cor) ---------- */
+
+.option-tile {
+  --tile: #6fbf2e;
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 84px;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid color-mix(in srgb, var(--tile) 35%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--tile) 9%, transparent);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option-tile:active {
+  transform: scale(0.985);
+}
+
+.option-tile-icon {
+  display: flex;
+  width: 2.9rem;
+  height: 2.9rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tile) 22%, transparent);
+  color: var(--tile);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.option-tile-check {
+  display: flex;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: #ffffff;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.option-tile.is-active {
+  border-color: var(--tile);
+  background: color-mix(in srgb, var(--tile) 20%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tile) 20%, transparent);
+}
+
+.option-tile.is-active .option-tile-icon {
+  background: var(--tile);
+  color: #ffffff;
+}
+
+.option-tile.is-active .option-tile-check {
+  border-color: var(--tile);
+  background: var(--tile);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option-tile:hover:not(.is-active) {
+    border-color: color-mix(in srgb, var(--tile) 65%, transparent);
+    background: color-mix(in srgb, var(--tile) 13%, transparent);
+  }
+}
+
+/* ---------- Dados do Pix ---------- */
+
+.pix-info {
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid rgba(46, 196, 182, 0.4);
+  border-radius: 1.1rem;
+  background: rgba(46, 196, 182, 0.08);
+}
+
+.pix-copy {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  border-radius: 999px;
+  background: #2ec4b6;
+  color: #0d2b28;
+  font-size: 0.95rem;
+  font-weight: 800;
+  transition:
+    background-color 160ms ease,
+    transform 120ms ease;
+}
+
+.pix-copy:active {
+  transform: scale(0.985);
+}
+
+.pix-copy.is-copied {
+  background: #6fbf2e;
+  color: #ffffff;
+}
+
 /* ---------- Como pedir ---------- */
 
 .how-to {
