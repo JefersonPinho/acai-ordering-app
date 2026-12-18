@@ -10,13 +10,16 @@
   --brand-purple-deep: #2e0f3c;
 
   --brand-green: #4d881f;
-  --brand-green-light: #5ea026;
+  --brand-green-light: #6fbf2e;
   --brand-green-dark: #3d6d18;
 
   --brand-bg: #47175b;
   --brand-surface: #3d1450;
   --brand-card: #52206a;
   --brand-card-soft: #5a1d73;
+
+  --festive-red: #d7263d;
+  --festive-gold: #f5c451;
 
   --brand-cream: #ffffff;
   --brand-muted: #c8b0d4;
@@ -72,6 +75,8 @@
   --color-brand-green: var(--brand-green);
   --color-brand-green-light: var(--brand-green-light);
   --color-brand-green-dark: var(--brand-green-dark);
+  --color-festive-red: var(--festive-red);
+  --color-festive-gold: var(--festive-gold);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -139,7 +144,15 @@
     margin: 0;
     overflow-x: hidden;
 
-    background: #47175b;
+    background:
+      radial-gradient(
+        120% 60% at 50% 0%,
+        rgba(122, 48, 150, 0.55) 0%,
+        rgba(71, 23, 91, 0) 60%
+      ),
+      linear-gradient(180deg, #47175b 0%, #3a1149 55%, #2e0f3c 100%);
+    background-attachment: fixed;
+    background-color: #47175b;
 
     color: var(--brand-cream);
 
@@ -200,9 +213,10 @@ html {
 
 .brand-hero {
   position: relative;
+  z-index: 10;
   width: 100%;
   overflow: hidden;
-  background: #47175b;
+  background: transparent;
 }
 
 .brand-hero-wave {
@@ -222,21 +236,20 @@ html {
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
-  align-items: start;
+  align-items: center;
   gap: 1rem;
-  max-width: 920px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 0.75rem 1.25rem 1.25rem;
+  padding: 3.5rem 1.25rem 2.5rem;
 }
 
 .brand-hero-copy {
-  padding-top: 1.1rem;
   min-width: 0;
 }
 
 .brand-hero-eyebrow {
-  margin: 0 0 0.15rem;
-  color: #4d881f;
+  margin: 0 0 0.5rem;
+  color: var(--brand-green-light);
   font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
   font-size: 0.82rem;
   font-weight: 800;
@@ -254,15 +267,981 @@ html {
 }
 
 .brand-hero-logo {
-  width: 140px;
-  height: 140px;
+  width: 132px;
+  height: 132px;
   object-fit: contain;
   flex-shrink: 0;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- Natal ---------- */
+
+.xmas-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(245, 196, 81, 0.45);
+  border-radius: 999px;
+  background: rgba(245, 196, 81, 0.12);
+  color: var(--festive-gold);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.xmas-lights {
+  position: absolute;
+  z-index: 2;
+  top: 38px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.xmas-lights::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-top: 1.5px solid rgba(20, 40, 8, 0.85);
+}
+
+.xmas-lights span {
+  position: relative;
+  width: 7px;
+  height: 11px;
+  margin-top: 5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--festive-red);
+  box-shadow: 0 2px 10px 2px rgba(215, 38, 61, 0.7);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.xmas-lights span::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 1.5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: #1f3a0d;
+}
+
+.xmas-lights span:nth-child(4n + 2) {
+  background: var(--festive-gold);
+  box-shadow: 0 2px 10px 2px rgba(245, 196, 81, 0.7);
+  animation-delay: 0.6s;
+}
+
+.xmas-lights span:nth-child(4n + 3) {
+  background: #7fd13b;
+  box-shadow: 0 2px 10px 2px rgba(127, 209, 59, 0.65);
+  animation-delay: 1.2s;
+}
+
+.xmas-lights span:nth-child(4n + 4) {
+  background: #ffffff;
+  box-shadow: 0 2px 10px 2px rgba(255, 255, 255, 0.6);
+  animation-delay: 1.8s;
+}
+
+/* No celular mostra menos lâmpadas para não embolar */
+.xmas-lights span:nth-child(n + 13) {
+  display: none;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Cena animada (Papai Noel e duendes) ---------- */
+
+.brand-hero-content {
+  z-index: 2;
+  /* só título e logo: deixa o toque passar para o duende pendurado */
+  pointer-events: none;
+}
+
+.xmas-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Trenó */
+.sleigh-bob {
+  position: relative;
+  animation: bob 1.1s ease-in-out infinite alternate;
+}
+
+.sleigh-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
+
+.ho-ho-bubble {
+  position: absolute;
+  top: -14px;
+  left: 54%;
+  color: #ffffff;
+  font-family: var(--font-lobster), cursive;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  animation: ho-ho 1.4s ease-in-out infinite;
+}
+
+.ho-ho-bubble.is-left {
+  left: 14%;
+}
+
+@keyframes ho-ho {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  30%,
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flip-x {
+  transform: scaleX(-1);
+}
+
+/* ---------- Visitantes: só passam pelas faixas livres do catálogo ---------- */
+
+/*
+ * A faixa não ocupa espaço nenhum (altura 0): ela só "aproveita" o vão
+ * que já existe entre as seções. O palco interno (.xmas-lane-stage) cobre
+ * exatamente esse vão, então o layout fica igual ao de sem Natal.
+ */
+.xmas-lane {
+  --lane-h: var(--lane-gap, 2.75rem);
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  height: 0;
+  margin-left: -50vw;
+  /* cancela o gap extra que o flex coloca antes da faixa */
+  margin-top: calc(-1 * var(--lane-gap, 2.75rem));
+  pointer-events: none;
+}
+
+.xmas-lane-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--lane-h);
+  overflow: hidden;
+}
+
+/* abaixo do cabeçalho: usa o respiro do fim do cabeçalho */
+.xmas-lane.lane-top {
+  --lane-h: 2.9rem;
+  margin-top: 0;
+}
+
+.xmas-lane.lane-top .xmas-lane-stage {
+  top: auto;
+  bottom: 0;
+}
+
+/* acima do rodapé: usa a margem do rodapé */
+.xmas-lane.lane-footer {
+  --lane-h: 3.5rem;
+  margin-top: 0;
+}
+
+.builder-flow {
+  --lane-gap: 2.75rem;
+  gap: var(--lane-gap) !important;
+}
+
+@media (min-width: 640px) {
+  .builder-flow {
+    --lane-gap: 3.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .builder-flow {
+    --lane-gap: 3.5rem;
+  }
+}
+
+.visit-sleigh {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  width: 112px;
+  animation-duration: 8s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.visit-parade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.visit-ltr {
+  animation-name: cross-ltr;
+}
+
+.visit-rtl {
+  animation-name: cross-rtl;
+}
+
+.elf-row {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Duendes correndo com o caroço de açaí */
+.visit-runner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation-duration: 6.5s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.runner-svg {
+  display: block;
+  width: auto;
+  height: var(--runner-h, 42px);
+  overflow: visible;
+}
+
+.elf-run {
+  transform-origin: 50% 100%;
+  animation: run-bounce 0.22s ease-in-out infinite alternate;
+}
+
+.elf-run .elf-leg {
+  animation-duration: 0.12s;
+}
+
+.elf-run .elf-bell {
+  animation-duration: 0.22s;
+}
+
+@keyframes run-bounce {
+  from {
+    transform: translateY(0) rotate(2deg);
+  }
+  to {
+    transform: translateY(-3px) rotate(6deg);
+  }
+}
+
+.berry-roll {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: berry-roll 0.7s linear infinite;
+}
+
+@keyframes berry-roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.xmas-lane .elf-waddle {
+  width: 42px;
+}
+
+/* "Ho ho ho!" ao lado do trenó (não em cima), para caber no vão */
+.xmas-lane .ho-ho-bubble {
+  top: 2px;
+  left: 100%;
+  margin-left: 4px;
+  font-size: 0.8rem;
+}
+
+.xmas-lane .ho-ho-bubble.is-left {
+  left: auto;
+  right: 100%;
+  margin-right: 4px;
+  margin-left: 0;
+}
+
+@keyframes cross-rtl {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes cross-ltr {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+
+.deer-leg line {
+  stroke: #7a4b22;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.deer-leg,
+.elf-leg,
+.santa-wave,
+.spoon-wave,
+.acai-wobble,
+.elf-bell {
+  transform-box: fill-box;
+}
+
+.deer-leg {
+  transform-origin: 50% 0;
+  animation: gallop 0.35s ease-in-out infinite alternate;
+}
+
+.deer-leg-b {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes gallop {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+.santa-wave {
+  transform-origin: 0% 100%;
+  animation: wave 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes wave {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+/* Duende pendurado no pisca-pisca */
+.hanging-elf {
+  position: absolute;
+  top: 36px;
+  /* no celular fica acima do logo, para não cobrir a tag "Especial de Natal" */
+  left: 82%;
+  width: 42px;
+  margin-left: -21px;
+  transform-origin: 50% 2px;
+  animation: swing 2.2s ease-in-out infinite alternate;
+}
+
+.hanging-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hanging-elf .elf-leg {
+  animation-duration: 0.6s;
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+.elf-leg {
+  transform-origin: 50% 0;
+  animation: step 0.25s ease-in-out infinite alternate;
+}
+
+.elf-leg-b {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes step {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+.elf-bell {
+  transform-origin: 0% 0%;
+  animation: bell 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes bell {
+  from {
+    transform: translate(-1px, 0);
+  }
+  to {
+    transform: translate(1px, 2px);
+  }
+}
+
+.acai-wobble {
+  transform-origin: 50% 100%;
+  animation: wobble 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes wobble {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.spoon-wave {
+  transform-origin: 0% 100%;
+  animation: spoon 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes spoon {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+/* ---------- Personagem que aparece no card ao escolher ---------- */
+
+.elf-pop {
+  --char-w: 46px;
+  --char-right: 50px;
+  --bubble-max: 150px;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.elf-pop-foto {
+  --char-w: 36%;
+  --char-right: 4%;
+  --bubble-max: 66%;
+}
+
+.elf-pop-tamanho {
+  --char-w: 46px;
+  --char-right: 50px;
+}
+
+.elf-pop-creme {
+  --char-w: 42px;
+  --char-right: 56px;
+}
+
+.elf-pop-char {
+  position: absolute;
+  display: block;
+  width: var(--char-w);
+  animation-duration: 2.4s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+.elf-pop-char svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* entra subindo de baixo */
+.entra-sobe .elf-pop-char {
+  right: var(--char-right);
+  bottom: 0;
+  animation-name: char-sobe;
+}
+
+@keyframes char-sobe {
+  0% {
+    transform: translateY(110%);
+  }
+  14% {
+    transform: translateY(-8%);
+  }
+  20%,
+  80% {
+    transform: translateY(4%);
+  }
+  100% {
+    transform: translateY(110%);
+  }
+}
+
+/* desce pendurado num fio, quicando */
+.entra-desce .elf-pop-char {
+  top: 0;
+  right: var(--char-right);
+  animation-name: char-desce;
+}
+
+.elf-pop-thread {
+  position: absolute;
+  bottom: 92%;
+  left: 50%;
+  width: 1.5px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes char-desce {
+  0% {
+    transform: translateY(-120%) rotate(0deg);
+  }
+  16% {
+    transform: translateY(14%) rotate(-6deg);
+  }
+  24% {
+    transform: translateY(2%) rotate(5deg);
+  }
+  32%,
+  78% {
+    transform: translateY(8%) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-120%) rotate(0deg);
+  }
+}
+
+/* entra deslizando pela esquerda, meio de lado */
+.entra-desliza .elf-pop-char {
+  bottom: 0;
+  left: 0;
+  animation-name: char-desliza;
+}
+
+@keyframes char-desliza {
+  0% {
+    transform: translateX(-115%) rotate(-20deg);
+  }
+  16% {
+    transform: translateX(14%) rotate(10deg);
+  }
+  24%,
+  80% {
+    transform: translateX(6%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-115%) rotate(-20deg);
+  }
+}
+
+.elf-pop-bubble {
+  position: absolute;
+  display: block;
+  width: max-content;
+  max-width: var(--bubble-max);
+  padding: 0.28rem 0.55rem;
+  border-radius: 0.8rem;
+  background: #ffffff;
+  color: #47175b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  animation: elf-bubble 2.4s ease-out forwards;
+}
+
+.entra-sobe .elf-pop-bubble {
+  right: calc(var(--char-right) + var(--char-w) * 0.6);
+  bottom: calc(var(--char-w) * 0.95);
+  border-bottom-right-radius: 0.15rem;
+  transform-origin: 100% 100%;
+}
+
+.entra-desce .elf-pop-bubble {
+  right: calc(var(--char-right) + var(--char-w) * 0.75);
+  top: calc(var(--char-w) * 0.8);
+  border-top-right-radius: 0.15rem;
+  transform-origin: 100% 0%;
+}
+
+.entra-desliza .elf-pop-bubble {
+  left: calc(var(--char-w) * 0.85);
+  bottom: calc(var(--char-w) * 0.95);
+  border-bottom-left-radius: 0.15rem;
+  transform-origin: 0% 100%;
+}
+
+.elf-pop-foto .elf-pop-bubble {
+  font-size: clamp(0.62rem, 2.6vw, 0.78rem);
+}
+
+@keyframes elf-bubble {
+  0%,
+  14% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  28%,
+  76% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.pop-wave-arm {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: wave 0.45s ease-in-out infinite alternate;
+}
+
+.pop-eye {
+  animation: eye-roll 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes eye-roll {
+  from {
+    transform: translate(-1.5px, 0);
+  }
+  to {
+    transform: translate(1px, -1px);
+  }
+}
+
+.elf-pop-sparkles i {
+  position: absolute;
+  top: 20%;
+  left: 45%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--festive-gold);
+  opacity: 0;
+  animation: sparkle 2.4s ease-out forwards;
+}
+
+.elf-pop-sparkles i:nth-child(1) {
+  --sx: -22px;
+  --sy: -18px;
+}
+.elf-pop-sparkles i:nth-child(2) {
+  --sx: 20px;
+  --sy: -22px;
+  background: #ffffff;
+}
+.elf-pop-sparkles i:nth-child(3) {
+  --sx: 26px;
+  --sy: 2px;
+  background: #e53935;
+}
+.elf-pop-sparkles i:nth-child(4) {
+  --sx: -26px;
+  --sy: 4px;
+  background: #7fd13b;
+}
+.elf-pop-sparkles i:nth-child(5) {
+  --sx: 0px;
+  --sy: -28px;
+}
+
+@keyframes sparkle {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx), var(--sy)) scale(1);
+  }
+}
+
+@media (min-width: 640px) {
+  .elf-pop-tamanho {
+    --char-w: 58px;
+    --char-right: 12px;
+  }
+}
+
+/* ---------- Duende pendurado: reage ao toque ---------- */
+
+.hanging-elf-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.hanging-elf-btn > span {
+  display: block;
+}
+
+.hanging-elf-flip {
+  animation: elf-flip 0.9s ease-in-out;
+}
+
+@keyframes elf-flip {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(200deg) scale(1.15);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.hanging-elf-bubble {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 4px;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.8rem;
+  background: #ffffff;
+  color: #47175b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  width: max-content;
+  max-width: 130px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  animation: hanging-bubble 2.4s ease-out forwards;
+}
+
+@keyframes hanging-bubble {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.5);
+  }
+  15%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.8);
+  }
+}
+
+/* ---------- Como pedir ---------- */
+
+.how-to {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 2.5rem;
+  padding: 0.85rem 0.25rem;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.how-to li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 0.4rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.how-to li + li {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.how-to-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  color: var(--brand-green-light);
+}
+
+/* ---------- Etapas ---------- */
+
+.step-badge {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.step-badge.is-done {
+  border-color: var(--brand-green-light);
+  background: var(--brand-green-light);
+}
+
+.inclusos-meter {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.inclusos-meter span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 200ms ease;
+}
+
+.inclusos-meter span.is-on {
+  background: var(--brand-green-light);
+}
+
+.inclusos-meter strong {
+  margin-left: 0.2rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.option-card {
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 120ms ease,
+    box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option-card:active {
+  transform: scale(0.985);
+}
+
+.option-card.is-selected {
+  box-shadow: 0 0 0 4px rgba(94, 160, 38, 0.18);
+}
+
+.complemento-card:active > span:first-child {
+  transform: scale(0.97);
+}
+
+.complemento-card > span:first-child {
+  transition:
+    transform 120ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* ---------- Rodapé ---------- */
+
+.site-footer {
+  position: relative;
+  z-index: 10;
+  margin: 3.5rem auto 0;
+  padding: 2rem 1.25rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.site-footer-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  color: var(--festive-gold);
+  font-family: var(--font-lobster), cursive;
+  font-size: 1.3rem;
 }
 
 .catalog-heading {
   margin: 0;
-  color: #4d881f;
+  color: var(--brand-green-light);
   font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
   font-size: 1.2rem;
   font-weight: 800;
@@ -315,8 +1294,9 @@ html {
 .modal-card {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 4px solid var(--festive-gold);
   border-radius: 1.5rem;
-  background: #47175b;
+  background: linear-gradient(180deg, #52206a 0%, #3d1450 100%);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
 }
 
@@ -389,6 +1369,15 @@ html {
   transform: scale(0.985);
 }
 
+.btn-gold.is-waiting {
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+
+.btn-whatsapp {
+  background: #25a244 !important;
+}
+
 .btn-gold:disabled {
   cursor: not-allowed;
   opacity: 0.42;
@@ -412,8 +1401,10 @@ html {
   padding-top: 0.9rem;
   padding-bottom: calc(0.9rem + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: #3d1450;
-  box-shadow: none;
+  background: rgba(46, 15, 60, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
 }
 
 .checkout-grid {
@@ -445,17 +1436,60 @@ a:focus-visible {
   }
 
   .brand-hero-logo {
-    width: 188px;
-    height: 188px;
+    width: 168px;
+    height: 168px;
+  }
+
+  .xmas-lights {
+    top: 48px;
+  }
+
+  .visit-sleigh {
+    width: 140px;
+  }
+
+  .xmas-lane .elf-waddle {
+    width: 50px;
+  }
+
+  .runner-svg {
+    height: 50px;
+  }
+
+  .hanging-elf {
+    top: 46px;
+    left: 50%;
+    width: 62px;
+    margin-left: -31px;
+  }
+
+  .elf-waddle {
+    width: 72px;
+  }
+
+  .xmas-lights span:nth-child(n + 13) {
+    display: block;
+  }
+
+  .how-to {
+    margin-bottom: 3.25rem;
+    padding: 1rem 0.5rem;
+  }
+
+  .how-to li {
+    gap: 0.6rem;
+    font-size: 0.92rem;
+  }
+
+  .catalog-heading {
+    font-size: 1.35rem;
   }
 
   .brand-hero-content {
-    padding: 1rem 1.5rem 1.25rem;
+    padding: 3.5rem 2rem 3rem;
   }
 
-  .brand-hero-copy {
-    padding-top: 1.6rem;
-  }
+
 
   .brand-hero-eyebrow {
     font-size: 1rem;
@@ -517,6 +1551,19 @@ a:focus-visible {
 @media (max-width: 374px) {
   .step-section {
     padding: 0;
+  }
+
+  .brand-hero-logo {
+    width: 104px;
+    height: 104px;
+  }
+
+  .how-to li {
+    font-size: 0.72rem;
+  }
+
+  .how-to-icon {
+    display: none;
   }
 
   .step-number {

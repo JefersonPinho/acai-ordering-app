@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Plus } from "lucide-react";
 
 import { TamanhoCard } from "@/components/tamanho-card";
 import { ComplementoCard } from "@/components/complemento-card";
 import { CremeCard } from "@/components/creme-card";
+import { XmasLane } from "@/components/christmas-visitors";
+import { TEMA_NATAL } from "@/lib/tema";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,6 +22,7 @@ import {
 interface Tamanho {
   id: string;
   tamanho: string;
+  descricao?: string;
   preco: number;
   precoPromocional?: number | null;
   precoBase: number;
@@ -46,24 +49,38 @@ interface AcaiBuilderProps {
   promocaoAtiva: boolean;
 }
 
+const CREME_PADRAO = "Açaí Tradicional";
+
 function StepHeader({
+  step,
   title,
   hint,
   extra,
+  done,
 }: {
+  step: number;
   title: string;
   hint?: string;
   extra?: React.ReactNode;
+  done?: boolean;
 }) {
   return (
-    <div className="mb-6">
-      <div className="flex items-start justify-between gap-4">
-        <h2 className="catalog-heading">{title}</h2>
+    <div className="mb-5 sm:mb-6">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span
+            className={`step-badge ${done ? "is-done" : ""}`}
+            aria-hidden="true"
+          >
+            {step}
+          </span>
+          <h2 className="catalog-heading">{title}</h2>
+        </div>
         {extra}
       </div>
 
       {hint ? (
-        <p className="mt-2 max-w-[40rem] text-[0.95rem] leading-relaxed text-white/70">
+        <p className="mt-2.5 max-w-[40rem] text-[0.95rem] leading-relaxed text-white/70 sm:pl-12">
           {hint}
         </p>
       ) : null}
@@ -79,7 +96,11 @@ export function AcaiBuilder({
 }: AcaiBuilderProps) {
   const [tamanhoSelecionado, setTamanhoSelecionado] = useState("");
 
-  const [cremeSelecionado, setCremeSelecionado] = useState("");
+  const [cremeSelecionado, setCremeSelecionado] = useState(CREME_PADRAO);
+
+  const [avisoTamanho, setAvisoTamanho] = useState(false);
+
+  const tamanhoSectionRef = useRef<HTMLElement>(null);
 
   const [complementosSelecionados, setComplementosSelecionados] = useState<
     string[]
@@ -109,6 +130,11 @@ export function AcaiBuilder({
 
   const handleAddToCart = () => {
     if (!tamanhoSelecionado || !tamanhoObj) {
+      setAvisoTamanho(true);
+      tamanhoSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
       return;
     }
 
@@ -123,7 +149,7 @@ export function AcaiBuilder({
 
     setTamanhoSelecionado("");
 
-    setCremeSelecionado("");
+    setCremeSelecionado(CREME_PADRAO);
 
     setComplementosSelecionados([]);
 
@@ -132,10 +158,30 @@ export function AcaiBuilder({
 
   return (
     <div className="builder-flow">
-      <section className="step-section">
-        <StepHeader title="Escolha o tamanho:" />
+      <section
+        ref={tamanhoSectionRef}
+        className="step-section scroll-mt-4"
+      >
+        <StepHeader
+          step={1}
+          title="Escolha o tamanho"
+          done={!!tamanhoSelecionado}
+        />
 
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        {avisoTamanho && !tamanhoSelecionado && (
+          <p
+            role="alert"
+            className="mb-4 rounded-2xl border border-festive-gold/40 bg-festive-gold/10 px-4 py-3 text-sm font-semibold text-festive-gold"
+          >
+            Toque em um dos tamanhos abaixo para continuar.
+          </p>
+        )}
+
+        <div
+          role="radiogroup"
+          aria-label="Tamanho do açaí"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4"
+        >
           {tamanhos.map((tamanho) => {
             const temPromocao =
               tamanho.precoPromocional !== null &&
@@ -146,10 +192,14 @@ export function AcaiBuilder({
               <TamanhoCard
                 key={tamanho.id}
                 tamanho={tamanho.tamanho}
+                descricao={tamanho.descricao}
                 preco={tamanho.preco}
                 precoOriginal={temPromocao ? tamanho.precoBase : undefined}
                 selecionado={tamanhoSelecionado === tamanho.id}
-                onClick={() => setTamanhoSelecionado(tamanho.id)}
+                onClick={() => {
+                  setTamanhoSelecionado(tamanho.id);
+                  setAvisoTamanho(false);
+                }}
                 imagemSrc={tamanho.imagemSrc}
               />
             );
@@ -157,15 +207,21 @@ export function AcaiBuilder({
         </div>
       </section>
 
-      <section className="step-section">
-        <StepHeader title="Escolha o creme:" />
+      {TEMA_NATAL && <XmasLane />}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <section className="step-section">
+        <StepHeader step={2} title="Escolha o creme" done />
+
+        <div
+          role="radiogroup"
+          aria-label="Creme"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4"
+        >
           <CremeCard
-            creme="Açaí Tradicional"
+            creme={CREME_PADRAO}
             descricao="Só o açaí"
-            selecionado={cremeSelecionado === "Açaí Tradicional"}
-            onClick={() => setCremeSelecionado("Açaí Tradicional")}
+            selecionado={cremeSelecionado === CREME_PADRAO}
+            onClick={() => setCremeSelecionado(CREME_PADRAO)}
           />
 
           {cremes.map((creme) => (
@@ -180,22 +236,42 @@ export function AcaiBuilder({
         </div>
       </section>
 
+      {TEMA_NATAL && <XmasLane />}
+
       <section className="step-section">
         <StepHeader
-          title="Escolha os complementos:"
-          hint="Os 3 primeiros entram no preço. Do quarto em diante, cobra o valor extra de cada um."
+          step={3}
+          title="Complementos"
+          done={complementosSelecionados.length > 0}
+          hint={`Os ${INCLUSOS} primeiros já estão no preço. A partir do ${
+            INCLUSOS + 1
+          }º, soma o valor extra mostrado na foto.`}
           extra={
-            <span className="shrink-0 pt-0.5 text-sm font-semibold text-white/70">
-              {complementosSelecionados.length}{" "}
-              {complementosSelecionados.length === 1
-                ? "escolhido"
-                : "escolhidos"}
+            <span
+              className="inclusos-meter"
+              aria-label={`${Math.min(
+                complementosSelecionados.length,
+                INCLUSOS,
+              )} de ${INCLUSOS} inclusos escolhidos`}
+            >
+              {Array.from({ length: INCLUSOS }).map((_, index) => (
+                <span
+                  key={index}
+                  className={
+                    index < complementosSelecionados.length ? "is-on" : ""
+                  }
+                />
+              ))}
+              <strong>
+                {Math.min(complementosSelecionados.length, INCLUSOS)}/
+                {INCLUSOS}
+              </strong>
             </span>
           }
         />
 
         {extras.length > 0 && (
-          <p className="mb-5 text-sm font-semibold leading-relaxed text-brand-green">
+          <p className="mb-5 rounded-2xl border border-festive-gold/30 bg-festive-gold/10 px-4 py-3 text-sm font-semibold leading-relaxed text-festive-gold">
             {extras.length} {extras.length === 1 ? "extra" : "extras"}:{" "}
             {extras
               .map((extra) => `${extra.nome} ${formatCurrency(extra.preco)}`)
@@ -204,7 +280,7 @@ export function AcaiBuilder({
           </p>
         )}
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4">
           {complementos.map((complemento) => {
             const selectedIndex = complementosSelecionados.indexOf(
               complemento.nome,
@@ -238,9 +314,12 @@ export function AcaiBuilder({
         </div>
       </section>
 
+      {TEMA_NATAL && <XmasLane />}
+
       <section className="step-section">
         <StepHeader
-          title="Observações:"
+          step={4}
+          title="Observações"
           hint="Opcional. Diga se quer pouco creme, sem algum item ou outro detalhe."
         />
 
@@ -257,12 +336,16 @@ export function AcaiBuilder({
         </p>
       </section>
 
+      {TEMA_NATAL && <XmasLane />}
+
       <div>
         <Button
           type="button"
           onClick={handleAddToCart}
-          disabled={!tamanhoSelecionado}
-          className="btn-gold min-h-[56px] w-full text-base"
+          aria-disabled={!tamanhoSelecionado}
+          className={`btn-gold min-h-[58px] w-full text-base ${
+            tamanhoSelecionado ? "" : "is-waiting"
+          }`}
         >
           <span className="flex w-full items-center justify-center gap-2 px-2 sm:justify-between">
             <span className="flex items-center gap-2 font-extrabold">
@@ -279,8 +362,8 @@ export function AcaiBuilder({
         </Button>
 
         {!tamanhoSelecionado && (
-          <p className="mt-3 text-center text-sm text-white/55">
-            Escolha o tamanho para adicionar o açaí.
+          <p className="mt-3 text-center text-sm text-white/60">
+            Escolha o tamanho (etapa 1) para adicionar o açaí.
           </p>
         )}
       </div>

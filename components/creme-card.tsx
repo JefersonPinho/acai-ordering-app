@@ -2,6 +2,12 @@
 
 import { Check } from "lucide-react";
 
+import {
+  ElfPop,
+  FRASES_CREME,
+  sortear,
+  useElfPop,
+} from "@/components/elf-pop";
 import { cn } from "@/lib/utils";
 
 interface CremeCardProps {
@@ -17,18 +23,37 @@ export function CremeCard({
   selecionado,
   onClick,
 }: CremeCardProps) {
+  const { pop, disparar, encerrar } = useElfPop();
+
+  const handleClick = () => {
+    if (!selecionado) {
+      disparar(sortear(FRASES_CREME[creme] ?? ["Boa escolha!"]));
+    }
+    onClick();
+  };
+
   return (
     <button
       type="button"
-      aria-pressed={selecionado}
-      onClick={onClick}
+      role="radio"
+      aria-checked={selecionado}
+      onClick={handleClick}
       className={cn(
-        "flex min-h-[92px] items-center justify-between gap-4 rounded-3xl border-2 px-5 py-4 text-left transition-colors",
+        "option-card relative flex min-h-[84px] w-full overflow-hidden items-center justify-between gap-4 rounded-3xl border-2 px-5 py-4 text-left",
         selecionado
-          ? "border-brand-green bg-brand-green/10"
-          : "border-white/15 bg-white/[0.04]",
+          ? "is-selected border-brand-green bg-brand-green/12"
+          : "border-white/15 bg-white/[0.05]",
       )}
     >
+      {pop && (
+        <ElfPop
+          key={pop.id}
+          pop={pop}
+          className="elf-pop-creme"
+          onDone={encerrar}
+        />
+      )}
+
       <span className="min-w-0">
         <span
           className={cn(
@@ -45,8 +70,9 @@ export function CremeCard({
       </span>
 
       <span
+        aria-hidden="true"
         className={cn(
-          "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2",
+          "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
           selecionado
             ? "border-brand-green bg-brand-green text-white"
             : "border-white/35",
